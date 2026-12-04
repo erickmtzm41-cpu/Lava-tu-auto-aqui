@@ -854,3 +854,48 @@ body {
  .total-bar .btn{width:100%}
  .vehicle-picks{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* HMTZL · Tarifas en tarjetas, inspiradas en una ficha de servicio premium */
+.pricing-section .packages { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
+.pricing-section .package-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+.pricing-section .package-card {
+  display:flex; min-width:0; flex-direction:column; overflow:hidden; padding:0;
+  border:1px solid rgb(91 166 231 / .28); border-radius:1rem;
+  background:linear-gradient(155deg,#122a42,#091827 78%);
+  text-align:left; color:#edf6ff;
+}
+.pricing-section .package-card img {
+  display:block; width:100%; aspect-ratio:1.42 / 1; object-fit:cover;
+  border-radius:0; padding:.35rem; background:linear-gradient(145deg,#0d2135,#173c5d);
+}
+.pricing-section .package-meta { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:.85rem .8rem .8rem; }
+.pricing-section .package-name { color:#b9d7f2; font-size:.72rem; letter-spacing:.09em; }
+.pricing-section .package-price { margin-top:.4rem; color:#65caff; font-size:clamp(1.12rem,4vw,1.55rem); font-weight:900; }
+.pricing-section .package-kind { min-height:2.2em; margin-top:.35rem; color:#9fb8d0; font-size:.58rem; line-height:1.45; }
+.package-cta {
+  display:flex; width:100%; align-items:center; justify-content:space-between; gap:.5rem;
+  margin-top:1rem; padding:.72rem .75rem; border:1px solid rgb(100 190 255 / .32);
+  border-radius:.65rem; background:linear-gradient(110deg,#086bd0,#168cff);
+  color:#fff; font:inherit; font-size:.75rem; font-weight:800; cursor:pointer;
+}
+.package-cta span { font-size:1rem; }
+.package-cta:hover { filter:brightness(1.12); }
+.pricing-section .services-panel {
+  margin-top:1rem; border-radius:1rem;
+  background:linear-gradient(145deg,#102941,#091827);
+}
+.pricing-section .services-head { align-items:center; }
+.pricing-section .extra-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1rem; }
+.pricing-section .extra-row { min-height:3.1rem; }
+@media(min-width:760px) {
+  .pricing-section .packages { grid-template-columns:minmax(0,1fr) 18rem; align-items:start; }
+  .pricing-section .package-grid { gap:1rem; }
+  .pricing-section .package-card img { aspect-ratio:1.6 / 1; }
+}
+@media(max-width:390px) {
+  .pricing-section .package-grid { gap:.6rem; }
+  .pricing-section .package-meta { padding:.7rem .65rem; }
+  .pricing-section .package-cta { font-size:.68rem; padding:.65rem .55rem; }
+  .pricing-section .extra-list { grid-template-columns:1fr; }
+}
