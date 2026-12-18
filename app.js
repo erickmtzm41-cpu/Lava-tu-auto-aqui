@@ -8,9 +8,9 @@ const VEHICLES=[
 {id:"moto",name:"Moto",label:"$80",icon:"bike"}
 ];
 const EXTRAS=[
-{id:"encerado",name:"Encerado",price:150},
-{id:"motor",name:"Limpieza de motor",price:180},
-{id:"interiores",name:"Limpieza de interiores",price:160},
+{id:"encerado",name:"Encerado",price:50},
+{id:"motor",name:"Limpieza de motor",price:80},
+{id:"interiores",name:"Limpieza de interiores",price:60},
 {id:"faros",name:"Pulido de faros",price:150}
 ];
 const PATHS={
