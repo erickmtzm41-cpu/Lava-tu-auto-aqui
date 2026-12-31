@@ -955,3 +955,32 @@ body.modal-open { overflow: hidden; }
 
 /* Aviso anual de tarifas */
 .price-policy{margin:.85rem 0 1rem;padding:.8rem 1rem;border-left:3px solid #1473e6;background:rgba(20,115,230,.07);color:#243b53;font-size:.9rem;font-weight:700;line-height:1.5}
+
+
+/* Aviso de tarifas HMTZL: prioridad visual al inicio de la sección */
+.pricing-section > .wrap > .price-policy{
+  display:flex; flex-direction:column; gap:.3rem;
+  position:relative; overflow:hidden;
+  margin:0 0 1.5rem; padding:1.05rem 1.25rem 1.1rem 1.4rem;
+  border:1px solid rgba(91,198,255,.58); border-left:4px solid #28baff;
+  border-radius:1rem;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(105,225,255,.38), transparent 42%),
+    linear-gradient(110deg, #075bb8 0%, #087fda 48%, #12a9e8 100%);
+  color:#fff;
+  box-shadow:0 12px 30px rgba(0,132,255,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  font-size:.96rem; font-weight:800; line-height:1.55;
+}
+.price-policy-label{
+  color:#d9f6ff; font-size:.68rem; font-weight:900;
+  letter-spacing:.16em; text-transform:uppercase;
+}
+.price-policy::after{
+  content:""; position:absolute; width:10rem; height:10rem;
+  right:-3rem; top:-5rem; border:1px solid rgba(255,255,255,.2);
+  border-radius:50%; box-shadow:0 0 0 14px rgba(255,255,255,.055),0 0 0 29px rgba(255,255,255,.035);
+  pointer-events:none;
+}
+@media(max-width:600px){
+ .pricing-section > .wrap > .price-policy{padding:.95rem 1rem;font-size:.88rem}
+}
