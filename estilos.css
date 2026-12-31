@@ -984,3 +984,46 @@ body.modal-open { overflow: hidden; }
 @media(max-width:600px){
  .pricing-section > .wrap > .price-policy{padding:.95rem 1rem;font-size:.88rem}
 }
+
+
+/* HMTZL · Tipografía de impacto con profundidad y sombra */
+:root {
+  --font-display: "Barlow Condensed", "Manrope", sans-serif;
+}
+.hero-seo-title,
+.hero-brand-word,
+.section-title,
+.brand-statement h2,
+.visit h2,
+.quote-card h3,
+.sheet-title,
+.services-panel h3,
+.work-gallery-block > h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: .015em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.28), 0 5px 16px rgba(0,132,255,.22);
+}
+.section-title,
+.brand-statement h2 {
+  text-transform: uppercase;
+}
+.eyebrow,
+.hero-kicker,
+.hero-evolution,
+.package-name,
+.package-price,
+.package-kind,
+.price-policy-label {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: .09em;
+  text-shadow: 0 2px 10px rgba(47,169,255,.22);
+}
+.package-price {
+  letter-spacing: .025em;
+  text-shadow: 0 2px 0 rgba(0,0,0,.24), 0 4px 14px rgba(27,157,255,.28);
+}
+.price-policy > span:last-child {
+  text-shadow: 0 2px 9px rgba(0,30,75,.3);
+}
