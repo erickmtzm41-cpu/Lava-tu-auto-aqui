@@ -9,9 +9,9 @@ const VEHICLES=[
 ];
 const EXTRAS=[
 {id:"encerado",name:"Encerado",price:50},
-{id:"motor",name:"Limpieza de motor",price:80},
-{id:"interiores",name:"Limpieza de interiores",price:60},
-{id:"faros",name:"Pulido de faros",price:150}
+{id:"motor",name:"Limpieza de motor",price:100},
+{id:"interiores",name:"Desinfectado de interior",price:80},
+{id:"faros",name:"Pulido de faros",price:50}
 ];
 const PATHS={
 car:["M3 13l2-5h11l3 5","M5 16h14"],
@@ -37,7 +37,7 @@ function quoteText(){
  const current=VEHICLES.find(x=>x.id===vehicle),price=vehiclePrice(),chosen=EXTRAS.filter(x=>extras.includes(x.id)),name=clean($("quote-name").value,60);
  const size=vehicle==="camioneta"?(suv==="grande"?" grande":" estándar"):"";
  const lines=[name?"Hola, soy "+name+". Quiero cotizar en Auto Lavado HMTZL:":"Hola, quiero cotizar en Auto Lavado HMTZL:","Vehículo: "+current.name+size,"Paquete: Lavado normal — "+money(price)];
- if(chosen.length){lines.push("Adicionales:");chosen.forEach(x=>lines.push("• "+x.name+" — "+money(x.price)));}
+ if(chosen.length){lines.push("Adicionales:");chosen.forEach(x=>lines.push("• "+x.name+" — "+(x.id==="faros"?"Desde "+money(x.price):money(x.price))));}
  const total=price+chosen.reduce((sum,x)=>sum+x.price,0);
  lines.push("Total estimado: "+money(total),"¿Me confirman disponibilidad?");
  return {text:lines.join("\n"),total};
@@ -52,7 +52,7 @@ function renderQuote(){
  document.querySelectorAll("[data-suv]").forEach(b=>b.classList.toggle("choice-on",b.dataset.suv===suv));
  $("pack-price").textContent=money(vehiclePrice());
  const list=$("extra-choices");list.replaceChildren();
- EXTRAS.forEach(item=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="extra-row"+(extras.includes(item.id)?" extra-on":"");b.dataset.toggle=item.id;b.appendChild(makeIcon("check"));const label=document.createElement("span");label.textContent=item.name;const price=document.createElement("strong");price.textContent=money(item.price);b.append(label,price);li.appendChild(b);list.appendChild(li);});
+ EXTRAS.forEach(item=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="extra-row"+(extras.includes(item.id)?" extra-on":"");b.dataset.toggle=item.id;b.appendChild(makeIcon("check"));const label=document.createElement("span");label.textContent=item.name;const price=document.createElement("strong");price.textContent=item.id==="faros"?"Desde "+money(item.price):money(item.price);b.append(label,price);li.appendChild(b);list.appendChild(li);});
  const q=quoteText();$("total").textContent=money(q.total);$("wa-send").href=wa(q.text);
 }
 function openMenu(){const n=$("mobile-nav");n.hidden=false;n.classList.add("is-open");n.setAttribute("aria-hidden","false");$("menu-btn").setAttribute("aria-expanded","true");}
