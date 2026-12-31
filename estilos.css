@@ -951,3 +951,7 @@ body.modal-open { overflow: hidden; }
     animation: none !important;
   }
 }
+
+
+/* Aviso anual de tarifas */
+.price-policy{margin:.85rem 0 1rem;padding:.8rem 1rem;border-left:3px solid #1473e6;background:rgba(20,115,230,.07);color:#243b53;font-size:.9rem;font-weight:700;line-height:1.5}
